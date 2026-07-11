@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ledger — Expense Tracker</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="terminal">
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">◈</span>
+      <span class="brand-name">LEDGER</span>
+    </div>
+    <span class="brand-sub">personal expense terminal</span>
+  </header>
+
+  <section class="summary-row">
+    <div class="summary-card balance">
+      <span class="summary-label">Balance</span>
+      <span class="summary-value" id="summary-balance">Rs 0</span>
+      <svg class="sparkline" id="sparkline" viewBox="0 0 240 48" preserveAspectRatio="none"></svg>
+    </div>
+    <div class="summary-card income">
+      <span class="summary-label">Income</span>
+      <span class="summary-value" id="summary-income">Rs 0</span>
+      <span class="summary-caret up">▲</span>
+    </div>
+    <div class="summary-card expense">
+      <span class="summary-label">Expense</span>
+      <span class="summary-value" id="summary-expense">Rs 0</span>
+      <span class="summary-caret down">▼</span>
+    </div>
+  </section>
+
+  <section class="main-grid">
+
+    <div class="panel entry-panel">
+      <h2 class="panel-title">New entry</h2>
+      <form id="entry-form">
+        <div class="type-toggle">
+          <button type="button" class="type-btn active" data-type="expense">Expense</button>
+          <button type="button" class="type-btn" data-type="income">Income</button>
+        </div>
+
+        <label class="field-label" for="desc-input">Description</label>
+        <input type="text" id="desc-input" placeholder="e.g. Grocery, Freelance payment" required maxlength="60">
+
+        <label class="field-label" for="amount-input">Amount (Rs)</label>
+        <input type="number" id="amount-input" placeholder="0" min="0.01" step="0.01" required>
+
+        <label class="field-label" for="category-select">Category</label>
+        <select id="category-select"></select>
+
+        <button type="submit" class="btn-submit">Add entry</button>
+      </form>
+    </div>
+
+    <div class="panel breakdown-panel">
+      <h2 class="panel-title">Breakdown by category</h2>
+      <div class="breakdown-list" id="breakdown-list">
+        <p class="empty-note" id="breakdown-empty">No expenses logged yet.</p>
+      </div>
+    </div>
+
+  </section>
+
+  <section class="panel history-panel">
+    <div class="history-head">
+      <h2 class="panel-title">Transaction history</h2>
+      <div class="history-filters" id="history-filters">
+        <button class="hfilter-btn active" data-filter="all">All</button>
+        <button class="hfilter-btn" data-filter="income">Income</button>
+        <button class="hfilter-btn" data-filter="expense">Expense</button>
+      </div>
+    </div>
+    <div class="ledger-table" id="ledger-table">
+      <div class="ledger-row ledger-head">
+        <span>Description</span>
+        <span>Category</span>
+        <span>Date</span>
+        <span class="align-right">Amount</span>
+        <span></span>
+      </div>
+      <div id="ledger-body"></div>
+      <p class="empty-note" id="ledger-empty">No transactions yet — add your first entry above.</p>
+    </div>
+  </section>
+
+</div>
+
+<footer class="signature">Ledger Expense Terminal · HTML, CSS &amp; JavaScript</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

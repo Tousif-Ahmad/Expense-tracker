@@ -1,0 +1,423 @@
+/* ===========================================================
+   Ledger — Expense Tracker
+   A dark trading-terminal aesthetic: monospace numerals,
+   brass accent, green/red deltas, sparkline signature.
+   =========================================================== */
+
+:root {
+  --navy: #0f1b2d;
+  --panel: #16233a;
+  --panel-alt: #1c2c46;
+  --border: rgba(201, 162, 39, 0.18);
+  --cream: #ede6d6;
+  --dim: #8a97ad;
+  --brass: #c9a227;
+  --green: #4c9a73;
+  --green-soft: rgba(76, 154, 115, 0.15);
+  --red: #c1553b;
+  --red-soft: rgba(193, 85, 59, 0.15);
+
+  --mono-font: "Courier New", Courier, monospace;
+  --display-font: "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--navy);
+  background-image:
+    linear-gradient(rgba(201,162,39,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(201,162,39,0.03) 1px, transparent 1px);
+  background-size: 28px 28px;
+  color: var(--cream);
+  font-family: var(--mono-font);
+  padding: 32px 18px 70px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.terminal {
+  width: 100%;
+  max-width: 880px;
+}
+
+/* ---------- Topbar ---------- */
+
+.topbar {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding-bottom: 16px;
+  margin-bottom: 22px;
+  border-bottom: 1px solid var(--border);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.brand-mark {
+  color: var(--brass);
+  font-size: 20px;
+}
+
+.brand-name {
+  font-family: var(--display-font);
+  font-weight: 700;
+  font-size: 20px;
+  letter-spacing: 0.08em;
+}
+
+.brand-sub {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+
+/* ---------- Summary cards ---------- */
+
+.summary-row {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.summary-card {
+  position: relative;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px 18px;
+  overflow: hidden;
+}
+
+.summary-label {
+  display: block;
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--dim);
+  margin-bottom: 6px;
+}
+
+.summary-value {
+  display: block;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.balance .summary-value { color: var(--cream); }
+.income .summary-value { color: var(--green); }
+.expense .summary-value { color: var(--red); }
+
+.summary-caret {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  font-size: 13px;
+}
+
+.summary-caret.up { color: var(--green); }
+.summary-caret.down { color: var(--red); }
+
+.sparkline {
+  width: 100%;
+  height: 32px;
+  margin-top: 8px;
+  display: block;
+}
+
+/* ---------- Main grid ---------- */
+
+.main-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 20px 22px 22px;
+}
+
+.panel-title {
+  font-family: var(--display-font);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--brass);
+  margin: 0 0 16px;
+}
+
+/* ---------- Entry form ---------- */
+
+.type-toggle {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.type-btn {
+  flex: 1;
+  padding: 9px 0;
+  font-family: var(--mono-font);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  background: var(--panel-alt);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--dim);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.type-btn[data-type="expense"].active {
+  background: var(--red-soft);
+  border-color: var(--red);
+  color: var(--red);
+}
+
+.type-btn[data-type="income"].active {
+  background: var(--green-soft);
+  border-color: var(--green);
+  color: var(--green);
+}
+
+.field-label {
+  display: block;
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--dim);
+  margin: 14px 0 6px;
+}
+
+#desc-input, #amount-input, #category-select {
+  width: 100%;
+  padding: 11px 12px;
+  font-family: var(--mono-font);
+  font-size: 14px;
+  background: var(--panel-alt);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--cream);
+}
+
+#desc-input::placeholder, #amount-input::placeholder {
+  color: var(--dim);
+}
+
+#desc-input:focus-visible,
+#amount-input:focus-visible,
+#category-select:focus-visible,
+.btn-submit:focus-visible,
+.type-btn:focus-visible,
+.hfilter-btn:focus-visible,
+.btn-delete-row:focus-visible {
+  outline: 2px solid var(--brass);
+  outline-offset: 2px;
+}
+
+.btn-submit {
+  width: 100%;
+  margin-top: 20px;
+  padding: 12px 0;
+  font-family: var(--mono-font);
+  font-size: 12.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  background: var(--brass);
+  border: 1px solid var(--brass);
+  border-radius: 6px;
+  color: var(--navy);
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.1s ease;
+}
+
+.btn-submit:hover { background: #e0b62f; }
+.btn-submit:active { transform: translateY(1px); }
+
+/* ---------- Breakdown ---------- */
+
+.breakdown-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.breakdown-item {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.breakdown-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12.5px;
+}
+
+.breakdown-name {
+  color: var(--cream);
+}
+
+.breakdown-amount {
+  color: var(--dim);
+}
+
+.breakdown-bar-track {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--panel-alt);
+  overflow: hidden;
+}
+
+.breakdown-bar-fill {
+  height: 100%;
+  background: var(--brass);
+  border-radius: 3px;
+  transition: width 0.4s ease;
+}
+
+/* ---------- History / Ledger table ---------- */
+
+.history-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 4px;
+}
+
+.history-head .panel-title { margin-bottom: 0; }
+
+.history-filters {
+  display: flex;
+  gap: 6px;
+}
+
+.hfilter-btn {
+  font-family: var(--mono-font);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 6px 12px;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  color: var(--dim);
+  cursor: pointer;
+}
+
+.hfilter-btn.active {
+  background: var(--panel-alt);
+  border-color: var(--brass);
+  color: var(--brass);
+}
+
+.ledger-table {
+  margin-top: 16px;
+}
+
+.ledger-row {
+  display: grid;
+  grid-template-columns: 2fr 1.2fr 1fr 1fr 28px;
+  gap: 10px;
+  align-items: center;
+  padding: 11px 4px;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+}
+
+.ledger-head {
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--dim);
+  border-bottom: 1px solid var(--brass);
+}
+
+.ledger-row .align-right { text-align: right; }
+
+.ledger-desc { color: var(--cream); }
+
+.ledger-category {
+  color: var(--dim);
+  font-size: 11.5px;
+}
+
+.ledger-date {
+  color: var(--dim);
+  font-size: 11.5px;
+}
+
+.ledger-amount.income { color: var(--green); text-align: right; }
+.ledger-amount.expense { color: var(--red); text-align: right; }
+
+.btn-delete-row {
+  background: none;
+  border: none;
+  color: var(--dim);
+  cursor: pointer;
+  font-size: 14px;
+  padding: 2px 4px;
+  border-radius: 4px;
+}
+
+.btn-delete-row:hover {
+  color: var(--red);
+  background: var(--red-soft);
+}
+
+.empty-note {
+  text-align: center;
+  color: var(--dim);
+  font-size: 12.5px;
+  padding: 22px 10px;
+  font-style: italic;
+}
+
+/* ---------- Footer ---------- */
+
+.signature {
+  margin-top: 30px;
+  font-size: 10px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--dim);
+  text-align: center;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 720px) {
+  .main-grid { grid-template-columns: 1fr; }
+  .summary-row { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 560px) {
+  .ledger-row {
+    grid-template-columns: 1.6fr 1fr 26px;
+  }
+  .ledger-date { display: none; }
+  .ledger-head span:nth-child(3) { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .breakdown-bar-fill { transition: none; }
+}
